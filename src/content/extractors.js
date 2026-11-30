@@ -272,9 +272,12 @@
 
   // ---------- Claude ----------
   function extractClaude() {
-    // Strategy 1: explicit testids / message classes.
+    // Strategy 1: explicit testids / message classes. Since late November
+    // 2026 answers are [data-testid="assistant-message"]; the font-claude-*
+    // classes are the previous layout. The list is windowed now, so this only
+    // sees the turns on screen: fetchClaudeConversation() is the main path.
     const sel =
-      '[data-testid="user-message"], .font-claude-message, .font-claude-response';
+      '[data-testid="user-message"], [data-testid="assistant-message"], .font-claude-message, .font-claude-response';
     let nodes = Array.from(document.querySelectorAll(sel));
     let messages = nodes
       .map((n) => {
@@ -657,7 +660,123 @@
     return messages.length ? messages : null;
   }
 
+  // ---------- Claude via its own conversation endpoint ----------
+  // Since late November 2026 claude.ai renders the thread in a windowed list
+  // (a 254-message chat keeps about 5 rows in the DOM), so scraping the page
+  // only sees what is on screen. The page itself loads the thread from
+  // /api/organizations/<org>/chat_conversations/<id>; we read the same
+  // endpoint, from the user's own tab, with the session cookie the browser
+  // already sends. The request goes only to claude.ai and nothing is stored.
+  const CLAUDE_UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+
+  async function fetchClaudeConversation() {
+    const m = location.pathname.match(new RegExp("/chat/(" + CLAUDE_UUID + ")", "i"));
+    if (!m) return null;
+    const load = async (org) => {
+      const res = await fetch(
+        "/api/organizations/" + org + "/chat_conversations/" + m[1] +
+          "?tree=True&rendering_mode=messages&render_all_tools=true",
+        { credentials: "include" }
+      );
+      if (!res.ok) return null;
+      const conv = await res.json();
+      return conv && Array.isArray(conv.chat_messages) ? conv : null;
+    };
+
+    // An account can belong to several organizations (personal, team, API
+    // console). The page keeps the active one in a cookie; if that is missing
+    // or wrong, try every organization the account has.
+    let conv = null;
+    const tried = new Set();
+    const ck = document.cookie.match(new RegExp("(?:^|;\\s*)lastActiveOrg=(" + CLAUDE_UUID + ")", "i"));
+    if (ck) {
+      tried.add(ck[1]);
+      conv = await load(ck[1]).catch(() => null);
+    }
+    if (!conv) {
+      const orgs = await fetch("/api/organizations", { credentials: "include" })
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []);
+      const chatFirst = (Array.isArray(orgs) ? orgs : []).slice().sort((a, b) => {
+        const has = (o) => (Array.isArray(o.capabilities) && o.capabilities.includes("chat") ? 0 : 1);
+        return has(a) - has(b);
+      });
+      for (const o of chatFirst) {
+        if (!o || !o.uuid || tried.has(o.uuid)) continue;
+        tried.add(o.uuid);
+        conv = await load(o.uuid).catch(() => null);
+        if (conv) break;
+      }
+    }
+    if (!conv) return null;
+
+    // Walk the active branch from the current leaf back to the root, so
+    // edited or regenerated turns only contribute the version on screen.
+    const byId = new Map(conv.chat_messages.map((x) => [x.uuid, x]));
+    let chain = [];
+    let cursor = byId.get(conv.current_leaf_message_uuid);
+    let guard = 0;
+    while (cursor && guard++ < 10000) {
+      chain.push(cursor);
+      cursor = byId.get(cursor.parent_message_uuid);
+    }
+    chain.reverse();
+    if (!chain.length) {
+      chain = conv.chat_messages.slice().sort((a, b) => (a.index || 0) - (b.index || 0));
+    }
+
+    const messages = [];
+    chain.forEach((msg) => {
+      const role = msg.sender === "human" ? "user" : msg.sender === "assistant" ? "assistant" : null;
+      if (!role) return;
+      // Only the written answer travels: reasoning ("thinking") and tool
+      // calls / results are dropped, as the DOM extraction always did.
+      const blocks = Array.isArray(msg.content) ? msg.content : [];
+      let text = blocks
+        .filter((b) => b && b.type === "text" && typeof b.text === "string" && b.text.trim())
+        .map((b) => b.text.trim())
+        .join("\n\n");
+      if (!text && typeof msg.text === "string") text = msg.text.trim();
+      const notes = [];
+      if (role === "user") {
+        const seen = new Set();
+        (msg.attachments || []).concat(msg.files || []).forEach((f) => {
+          if (!f) return;
+          const name = (f.file_name || "").trim();
+          const isImage = f.file_kind === "image";
+          const note = name
+            ? (isImage ? "[user attached image: " : "[user attached: ") + name + "]"
+            : isImage
+              ? "[user attached an image]"
+              : "";
+          if (!note || seen.has(note)) return;
+          seen.add(note);
+          notes.push(note);
+        });
+      }
+      const body = (notes.length ? notes.join("\n") + (text ? "\n" : "") : "") + text;
+      if (!body.trim()) return;
+      // A turn interrupted by tools can be stored as consecutive assistant
+      // messages; the page shows them as one answer.
+      const last = messages[messages.length - 1];
+      if (role === "assistant" && last && last.role === "assistant") {
+        last.text += "\n\n" + body.trim();
+        return;
+      }
+      messages.push({ role, text: body.trim() });
+    });
+    return messages.length ? messages : null;
+  }
+
   globalThis.tpExtractAsync = async function (platformId) {
+    if (platformId === "claude") {
+      try {
+        const viaApi = await fetchClaudeConversation();
+        if (viaApi) return viaApi;
+      } catch (e) {
+        console.warn("[ThreadPort] Claude conversation endpoint failed, reading the page:", e);
+      }
+    }
     if (platformId === "chatgpt") {
       try {
         const viaApi = await fetchChatGPTConversation();
