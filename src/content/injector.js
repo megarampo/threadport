@@ -191,23 +191,26 @@
     el.dispatchEvent(
       new InputEvent("input", { bubbles: true, inputType: "insertText", data: text })
     );
-    return true;
+    await wait(400);
+    return landed();
   }
 
   globalThis.tpInject = async function (platformId, text, autoSend) {
     const input = await waitFor(INPUT_SELECTORS[platformId] || [], 30000);
     if (!input) return { ok: false, error: "input-not-found" };
 
-    await insertText(input, text);
+    // `landed` says whether the text was verified in the composer. It only
+    // gates the review ask; the transfer itself goes on either way, as before.
+    const landed = await insertText(input, text);
 
     if (autoSend) {
       // Give the editor a moment to register the input before enabling send.
       await new Promise((r) => setTimeout(r, 800));
       const btn = firstMatch(SEND_SELECTORS[platformId] || []);
       if (btn && !btn.disabled) btn.click();
-      else return { ok: true, sent: false, error: "send-button-not-found" };
-      return { ok: true, sent: true };
+      else return { ok: true, sent: false, landed, error: "send-button-not-found" };
+      return { ok: true, sent: true, landed };
     }
-    return { ok: true, sent: false };
+    return { ok: true, sent: false, landed };
   };
 })();

@@ -95,6 +95,7 @@ async function injectContentScripts(tabId) {
         "src/common/transcript.js",
         "src/content/extractors.js",
         "src/content/injector.js",
+        "src/content/review.js",
         "src/content/content.js"
       ]
     });

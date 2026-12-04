@@ -44,6 +44,11 @@
     chrome.runtime
       .sendMessage({ type: "TP_TRANSFER_RESULT", platform: platformId, result })
       .catch(() => {});
+
+    // The chat is in the composer: the best moment to ask for a review.
+    if (result && result.ok && result.landed && typeof tpAskReview === "function") {
+      setTimeout(tpAskReview, 1500);
+    }
   }
 
   checkPendingTransfer();

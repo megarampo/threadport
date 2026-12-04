@@ -18,6 +18,7 @@ const CONTENT_FILES = [
   "src/common/transcript.js",
   "src/content/extractors.js",
   "src/content/injector.js",
+  "src/content/review.js",
   "src/content/content.js"
 ];
 
@@ -35,6 +36,13 @@ async function syncOptionalScripts() {
         ]);
       } else if (!granted && have.has(id)) {
         await chrome.scripting.unregisterContentScripts({ ids: [id] });
+      } else if (granted) {
+        // Registrations survive extension updates with the file list they
+        // were created with: refresh it when a version adds a script.
+        const current = registered.find((s) => s.id === id);
+        if (current && (current.js || []).join() !== CONTENT_FILES.join()) {
+          await chrome.scripting.updateContentScripts([{ id, js: CONTENT_FILES }]);
+        }
       }
     }
   } catch (e) {
