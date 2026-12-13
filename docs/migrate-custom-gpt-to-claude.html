@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Move a Custom GPT to Claude Before December 11 (Instructions, Files, Chats)</title>
-<meta name="description" content="Custom GPTs retire on December 11, 2026. A GPT maps almost one to one onto a Claude Project. Step by step: copy the instructions and files, rebuild the assistant in Claude, and carry over the conversations you are still working on.">
+<title>How to Move a Retired Custom GPT to Claude (Instructions, Files, Chats)</title>
+<meta name="description" content="Custom GPTs were retired on December 11, 2026. A GPT maps almost one to one onto a Claude Project. Step by step: gather the instructions and files, rebuild the assistant in Claude, and carry over the conversations you were still working on.">
 <link rel="canonical" href="https://megarampo.github.io/threadport/migrate-custom-gpt-to-claude.html">
-<meta property="og:title" content="How to Move a Custom GPT to Claude Before December 11">
+<meta property="og:title" content="How to Move a Retired Custom GPT to Claude">
 <meta property="og:description" content="There is no automatic tool, but it takes about ten minutes. What maps to what, what does not transfer, and how to bring your GPT conversations along.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://megarampo.github.io/threadport/migrate-custom-gpt-to-claude.html">
@@ -44,10 +44,10 @@
 <body>
 <nav class="crumb"><a href="./">⇄ ThreadPort</a> <span style="color:var(--muted)">/ Guides</span></nav>
 
-<h1>How to Move a Custom GPT to Claude Before December 11</h1>
-<p class="updated">Updated November 23, 2026 · 6 min read</p>
+<h1>How to Move a Retired Custom GPT to Claude</h1>
+<p class="updated">Updated December 13, 2026 · 6 min read</p>
 
-<p>OpenAI retires custom GPTs on <strong>December 11, 2026</strong>. Its reminder email and its <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">retirement FAQ</a> offer two ways forward, both inside ChatGPT: turn the GPT into a plugin, or continue in a ChatGPT Project. If you would rather rebuild the assistant in Claude, nothing does it for you, but it is a ten minute job, because a GPT and a Claude Project are built from the same parts.</p>
+<p>OpenAI retired custom GPTs on <strong>December 11, 2026</strong>. Its <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">retirement FAQ</a> offers two ways forward, both inside ChatGPT: a plugin, if the GPT was migrated in time, or a ChatGPT Project. If you would rather rebuild the assistant in Claude, nothing does it for you, but it is a ten minute job once you have the instructions, because a GPT and a Claude Project are built from the same parts.</p>
 
 <p>This guide covers the three things you have to carry: the instructions, the files, and the conversations you are still in the middle of.</p>
 
@@ -65,11 +65,11 @@
 </table>
 </div>
 
-<h2>Step 1. Get the instructions and files out of the GPT</h2>
+<h2>Step 1. Gather the instructions and files</h2>
 
-<p><strong>If you built the GPT:</strong> open it, choose Edit, and go to the Configure tab. Copy the instructions and the conversation starters into a text file. Find the originals of the knowledge files you uploaded, because the editor lists them but does not hand them back. Do this now. The editor goes away with the GPT on December 11, and a GPT that has been migrated to a plugin becomes read-only.</p>
+<p><strong>If you built the GPT:</strong> the editor went away with it (OpenAI's FAQ says links to unmigrated GPTs now show Not Found), so you work from what you kept. If you migrated the GPT to a plugin before the 11th, the instructions and files are in the plugin. If you saved the instructions and conversation starters to a text file, use that, and find the originals of the knowledge files on your disk. If you kept nothing, treat it like someone else's GPT, below.</p>
 
-<p><strong>If someone else built it:</strong> you can't see its instructions, and you don't need them word for word. Open two or three of your best conversations with it and write down what it did every time: the role it played, the format of its answers, the rules it followed, what it refused to do. One honest paragraph gets you most of the way. If the GPT relied on its creator's files, you will be working without them, so collect your own reference material.</p>
+<p><strong>If someone else built it:</strong> you never saw its instructions, and you don't need them word for word. Your old conversations with it are still readable in ChatGPT. Open two or three of the best ones and write down what the GPT did every time: the role it played, the format of its answers, the rules it followed, what it refused to do. One honest paragraph gets you most of the way. If the GPT relied on its creator's files, you will be working without them, so collect your own reference material.</p>
 
 <h2>Step 2. Create the Claude Project</h2>
 
@@ -83,9 +83,9 @@
 
 <p class="note">Claude's <a href="https://support.claude.com/en/articles/9517075-what-are-projects" rel="nofollow">help center</a> says free accounts can create up to five projects. If your plan doesn't show the option to set project instructions, save the instructions as a text file, add it to the project knowledge, and start each chat by asking Claude to follow that file.</p>
 
-<h2>Step 3. Bring over the conversations you are still working on</h2>
+<h2>Step 3. Bring over the conversations you were still working on</h2>
 
-<p>Your old GPT chats stay accessible in ChatGPT after December 11. They don't travel to Claude on their own, and a new Claude Project knows nothing about the months of back and forth you had with the GPT. For the conversations that are finished, that is fine. For the ones you are in the middle of, there are three ways to carry them.</p>
+<p>Your old GPT chats are still in your ChatGPT history. In our test on December 13 one of them opened with every message in place but without the box to write a new one, so you can read them and not continue them there. They don't travel to Claude on their own, and a new Claude Project knows nothing about the months of back and forth you had with the GPT. For the conversations that are finished, that is fine. For the ones you were in the middle of, there are three ways to carry them.</p>
 
 <p class="disclosure">Full disclosure: ThreadPort is our tool. The manual route below works without it.</p>
 
@@ -97,9 +97,9 @@
 
 <p>ThreadPort reads GPT chats the same way it reads normal ChatGPT chats. Nothing leaves your browser and there is no account.</p>
 
-<h2>Step 4. Test it while the GPT still answers</h2>
+<h2>Step 4. Test it against your old chats</h2>
 
-<p>Before December 11 you can still run the two side by side. Take three prompts you used often and one hard one, send them to the GPT and to the Claude Project, and compare. Where Claude drifts from what you wanted, add a line to the project instructions. After the 11th there is nothing left to compare against, which is the real reason not to leave this for the last week.</p>
+<p>The GPT no longer answers, so you can't run the two side by side. Your old chats are the reference instead. Take three prompts you used often and one hard one, send them to the Claude Project, and compare the answers with what the GPT gave you back then. Where Claude drifts from what you wanted, add a line to the project instructions.</p>
 
 <h2>What you will not get back</h2>
 
@@ -111,7 +111,7 @@
 
 <h2>Or stay in ChatGPT</h2>
 
-<p>If moving is more than you need, OpenAI's own options are reasonable: a ChatGPT Project holds instructions and files the same way, and a creator can migrate a GPT to a plugin from My GPTs. The same catch applies there: OpenAI's FAQ says existing GPT chats can't be moved into a ChatGPT Project, so the Markdown file from step 3 is how you bring the history in. We cover those, the full data export and what happens to your chats in <a href="export-custom-gpt-conversations.html">Custom GPTs end on December 11: how to save and move your GPT conversations</a>.</p>
+<p>If moving is more than you need, OpenAI's own options are reasonable: a ChatGPT Project holds instructions and files the same way, and a GPT that was migrated in time continues as a plugin. The same catch applies there: OpenAI's FAQ says existing GPT chats can't be moved into a ChatGPT Project, so the Markdown file from step 3 is how you bring the history in. We cover those, the full data export and what happened to your chats in <a href="export-custom-gpt-conversations.html">Custom GPTs were retired on December 11: how to save and continue your old GPT chats</a>.</p>
 
 <h2>Frequently asked questions</h2>
 
@@ -122,13 +122,13 @@
 <p>A Project. It holds a set of instructions and a set of knowledge files, and every chat started inside it uses both. It has no public store page and no conversation starters.</p>
 
 <h3>Do my conversations with the GPT move to Claude?</h3>
-<p>Not on their own. They stay accessible in ChatGPT after the retirement. To continue one in Claude, export it as a Markdown file and add it to the project, or move it with a browser extension such as ThreadPort.</p>
+<p>Not on their own. They are still in your ChatGPT history, where you can read them. To continue one in Claude, export it as a Markdown file and add it to the project, or move it with a browser extension such as ThreadPort.</p>
 
 <h3>Can I move a GPT that someone else made?</h3>
 <p>You can't copy its instructions or files, because only the creator can see them. You can rebuild what it did for you: describe its role and rules in your own words, add your own reference files, and bring your conversations with it as context.</p>
 
-<h3>When is the deadline?</h3>
-<p>Custom GPTs are scheduled to retire on December 11, 2026. Enterprise workspaces with an approved deferral have until February 28, 2027. Copy the instructions out before the date, because the GPT editor goes away with the GPT.</p>
+<h3>Is it too late to move a custom GPT?</h3>
+<p>No. Custom GPTs were retired on December 11, 2026 (Enterprise workspaces with an approved deferral have until February 28, 2027), and the GPT editor went away with them. You can still rebuild the assistant from a copy of its instructions, from its plugin if it was migrated, or from your old conversations with it, which remain readable in ChatGPT.</p>
 
 <div class="cta-box">
   <p><strong>Take your GPT conversations with you.</strong> One Markdown file per chat, or straight into Claude. On your machine, no account.</p>
@@ -158,7 +158,7 @@
     {
       "@type": "Question",
       "name": "Do my conversations with the GPT move to Claude?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not on their own. They stay accessible in ChatGPT after the retirement. To continue one in Claude, export it as a Markdown file and add it to the project, or move it with a browser extension such as ThreadPort." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Not on their own. They are still in your ChatGPT history, where you can read them. To continue one in Claude, export it as a Markdown file and add it to the project, or move it with a browser extension such as ThreadPort." }
     },
     {
       "@type": "Question",
@@ -167,8 +167,8 @@
     },
     {
       "@type": "Question",
-      "name": "When is the deadline to move a custom GPT?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Custom GPTs are scheduled to retire on December 11, 2026. Enterprise workspaces with an approved deferral have until February 28, 2027. Copy the instructions out before the date, because the GPT editor goes away with the GPT." }
+      "name": "Is it too late to move a custom GPT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Custom GPTs were retired on December 11, 2026 (Enterprise workspaces with an approved deferral have until February 28, 2027), and the GPT editor went away with them. You can still rebuild the assistant from a copy of its instructions, from its plugin if it was migrated, or from your old conversations with it, which remain readable in ChatGPT." }
     }
   ]
 }
