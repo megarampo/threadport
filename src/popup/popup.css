@@ -90,6 +90,7 @@ main { padding: 14px; }
 .export .dim { margin-top: 0; }
 .export .label { display: block; margin-bottom: 3px; }
 .export .sep { margin: 0 6px; }
+.export .kept { margin-top: 5px; }
 .link-btn {
   background: none;
   border: 0;

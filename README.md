@@ -2,7 +2,7 @@
 
 **Mueve, ramifica y continúa conversaciones entre ChatGPT, Claude y Gemini con todo su contexto, en un click.**
 
-Extensión de Chrome (Manifest V3). Sin servidores: todo corre en el navegador del usuario. Modelo freemium: 10 transferencias/mes gratis, Pro ilimitado.
+Extensión de Chrome (Manifest V3). Sin servidores: todo corre en el navegador del usuario. Modelo freemium: 5 transferencias/mes gratis, Pro ilimitado.
 
 ## Cómo funciona
 

@@ -21,12 +21,14 @@
 <p class="updated">Last updated: December 31, 2026</p>
 
 <h2>The short version</h2>
-<p>ThreadPort does not collect, transmit, remotely store, sell, or share any of your data. Everything the extension does happens locally in your browser. ThreadPort has no servers.</p>
+<p>We never receive your data. ThreadPort reads the chats you choose and moves them to the AI you choose, or keeps them in your own browser. We have no servers, and nothing is sold or shared.</p>
+<p>On its store pages, ThreadPort declares that it handles "personal communications" and "website content". That is the text of your chats. Store rules ask for this even when the developer never receives the data.</p>
 
 <h2>What ThreadPort processes, and where</h2>
 <ul>
-  <li><b>Conversation text.</b> When you click a transfer button, ThreadPort reads the messages of the AI conversation visible in your current tab (ChatGPT, Claude, Gemini, Perplexity or Mistral) and writes them into the message box of the destination AI site you chose. This text is held briefly in your browser's local extension storage (<code>chrome.storage.local</code>) during the handoff and is deleted immediately after it is inserted. It is never sent to us or to any third party.</li>
+  <li><b>Conversation text.</b> When you click a transfer button, ThreadPort reads the messages of the AI conversation visible in your current tab (ChatGPT, Claude, Gemini, Perplexity or Mistral) and writes them into the message box of the destination AI site you chose. This text is held briefly in your browser's local extension storage (<code>chrome.storage.local</code>) during the handoff and is deleted immediately after it is inserted. It is never sent to us, or to anyone other than the AI you chose.</li>
   <li><b>Chats you choose to save.</b> If you press "Save this chat" or save a selection to move to another account, ThreadPort keeps the text of those chats, their titles and dates in your browser's local extension storage (<code>chrome.storage.local</code>) until you delete them or uninstall the extension. To fill the list you pick from, it reads the titles of your chats from the AI site you are signed in to, only when you open that page. It also keeps a short one-way code of the account each chat came from, to warn you if you try to open it in the same account; your name, email and account id are not stored. If you download the saved chats as a file, that file is created on your computer and goes nowhere else.</li>
+  <li><b>Your open session.</b> To read a whole ChatGPT or Claude chat, ThreadPort asks that same site for it, using the session and the account already open in your browser. The session is used only for that request: it is never stored and never sent to any other site.</li>
   <li><b>Usage counter.</b> A number (how many transfers you made this month) is stored in your browser's extension storage (<code>chrome.storage.sync</code>) to enforce the free plan limit. It contains no conversation content.</li>
   <li><b>Settings.</b> Your preferences (e.g. auto-send on/off) are stored the same way.</li>
 </ul>
@@ -35,14 +37,14 @@
 <ul>
   <li>No analytics, no tracking pixels, no telemetry</li>
   <li>No accounts, no emails collected</li>
-  <li>No cookies</li>
-  <li>No data leaves your machine except the text you chose to insert into the destination AI site — which you then review and send (or not) yourself</li>
+  <li>No cookies of its own</li>
+  <li>No data leaves your machine except the text you chose to insert into the destination AI site. You review and send it yourself, unless you turn on automatic sending. When you move chats to another account, that option is on by default and you can turn it off on the same page</li>
 </ul>
 
 <h2>Permissions explained</h2>
 <ul>
   <li><b>storage</b> — save your settings, the monthly usage counter and the chats you choose to save</li>
-  <li><b>Access to chatgpt.com, claude.ai, gemini.google.com</b> — read the conversation on the source site and insert it on the destination site.</li>
+  <li><b>Access to chatgpt.com, claude.ai, gemini.google.com</b> — read the conversation on the source site and insert it on the destination site. If you open the list to move several chats, also read the titles and dates of your ChatGPT or Claude chats.</li>
   <li><b>Optional access to perplexity.ai and chat.mistral.ai</b> — only requested when you first choose to transfer from or to Perplexity or Mistral. Until you grant it, ThreadPort does not run on those sites at all.</li>
   <li><b>activeTab</b> — lets the popup see which AI site the current tab is on when you click the ThreadPort icon (and only then).</li>
   <li><b>scripting</b> — used solely to start ThreadPort on an optional site right after you grant its permission, so you don't have to reload the page.</li>
@@ -51,6 +53,9 @@
 
 <h2>Payments (Pro plan)</h2>
 <p>Pro payments are processed by <a href="https://extensionpay.com">ExtensionPay</a> (built on Stripe). The checkout happens on ExtensionPay's website, outside the extension: ThreadPort never sees or stores your card details or billing information. The extension only checks with extensionpay.com whether your Pro plan is active — no conversation data or browsing data is ever sent to it. ExtensionPay's and Stripe's privacy policies apply to the checkout process.</p>
+
+<h2>Limited use</h2>
+<p>ThreadPort's use of user data adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. It is used only to do what you ask: move, copy or keep your chats.</p>
 
 <h2>Contact</h2>
 <p>Questions or issues: <a href="https://github.com/megarampo/threadport/issues">github.com/megarampo/threadport/issues</a></p>

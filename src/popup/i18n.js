@@ -57,6 +57,7 @@ const TP_I18N = {
     shelfPick: "Choose several chats",
     shelfSaved: "Saved chats ({n})",
     shelfFull: "No space left",
+    shelfKept: "Saved chats stay in this browser until you delete them.",
 
     // Saved-chats page
     sTitle: "Move chats to another account",
@@ -177,6 +178,7 @@ const TP_I18N = {
     shelfPick: "Elegir varios chats",
     shelfSaved: "Chats guardados ({n})",
     shelfFull: "No queda espacio",
+    shelfKept: "Se guardan en este navegador hasta que los borres.",
 
     // Página de chats guardados
     sTitle: "Pasar chats a otra cuenta",
