@@ -73,19 +73,34 @@ function tpUnwrap(messages, currentPlatform) {
   return { messages: out, hops };
 }
 
-function tpBuildHandoff(sourceLabel, targetLabel, rawMessages, charBudget) {
+// `moved` is a chat opened from the saved list, usually in another account of
+// the same AI. There the point is to have the conversation back, not an answer
+// to its last line, so the model is told to acknowledge and wait. The first
+// sentence stays identical: tpParseHandoff depends on it.
+function tpBuildHandoff(sourceLabel, targetLabel, rawMessages, charBudget, moved) {
   const budget = charBudget || TP_DEFAULT_CHAR_BUDGET;
   const { messages, hops } = tpUnwrap(rawMessages, sourceLabel);
   const startedOn = hops.length ? hops[0] : sourceLabel;
   const via = hops.length ? ` (via ${hops.concat([sourceLabel]).join(" → ")})` : "";
 
-  const header =
-    `You are continuing a conversation that started on ${startedOn}${via}. ` +
-    `Below is the transcript so far. Absorb it as context and continue ` +
-    `the conversation naturally — do not summarize it back to me, just ` +
-    `pick up where it left off. If the transcript ends with a question ` +
-    `from me, answer it.\n\n${TP_START_MARK}\n\n`;
-  const footer = `\n${TP_END_MARK}\n\nContinue from here.`;
+  const title = moved
+    ? String(moved.title || "").replace(/["\s]+/g, " ").trim().slice(0, 120)
+    : "";
+  const header = moved
+    ? `You are continuing a conversation that started on ${startedOn}${via}. ` +
+      (title ? `Its title was "${title}". ` : "") +
+      `I am bringing it over from another account. Below is the transcript ` +
+      `so far. Keep it as context for my next messages. Do not summarize it ` +
+      `and do not answer it yet: reply only with "Ready" and wait.` +
+      `\n\n${TP_START_MARK}\n\n`
+    : `You are continuing a conversation that started on ${startedOn}${via}. ` +
+      `Below is the transcript so far. Absorb it as context and continue ` +
+      `the conversation naturally — do not summarize it back to me, just ` +
+      `pick up where it left off. If the transcript ends with a question ` +
+      `from me, answer it.\n\n${TP_START_MARK}\n\n`;
+  const footer = moved
+    ? `\n${TP_END_MARK}\n\nReply only with "Ready".`
+    : `\n${TP_END_MARK}\n\nContinue from here.`;
 
   // On multi-hop conversations, tag assistant turns with the AI that wrote them
   // so the receiving model can tell the voices apart.

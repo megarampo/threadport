@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light dark; /* scroll bars and check boxes follow the theme */
+  accent-color: var(--accent);
   --bg: #ffffff;
   --fg: #1a1a2e;
   --dim: #6b7280;
@@ -98,6 +100,7 @@ main { padding: 14px; }
   cursor: pointer;
 }
 .link-btn:hover { text-decoration: underline; }
+.link-btn.hidden, .export .sep.hidden { display: none; }
 
 .review {
   display: flex;

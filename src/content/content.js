@@ -1,6 +1,8 @@
-// Content script entry point. Two jobs:
+// Content script entry point. Three jobs:
 // 1) Answer popup requests to extract the current conversation.
-// 2) On page load, check for a pending transfer addressed to this platform
+// 2) Answer the saved-chats page: list the user's chats, read one of them,
+//    tell which account is signed in (as a one-way tag).
+// 3) On page load, check for a pending transfer addressed to this platform
 //    and inject it into the composer.
 "use strict";
 
@@ -25,6 +27,18 @@
         );
       return true;
     }
+    const asks = {
+      TP_LIST: () => tpListChats(platformId, msg.offset),
+      TP_READ: () => tpReadChat(platformId, msg.id),
+      TP_ACCOUNT: () => tpAccountTag(platformId)
+    };
+    if (msg && Object.prototype.hasOwnProperty.call(asks, msg.type)) {
+      Promise.resolve()
+        .then(asks[msg.type])
+        .then((data) => sendResponse({ ok: data != null, data }))
+        .catch((e) => sendResponse({ ok: false, error: String(e) }));
+      return true;
+    }
     return false;
   });
 
@@ -42,7 +56,12 @@
 
     const result = await tpInject(platformId, pending.text, !!pending.autoSend);
     chrome.runtime
-      .sendMessage({ type: "TP_TRANSFER_RESULT", platform: platformId, result })
+      .sendMessage({
+        type: "TP_TRANSFER_RESULT",
+        platform: platformId,
+        result,
+        shelfId: pending.shelfId || null
+      })
       .catch(() => {});
 
     // The chat is in the composer: the best moment to ask for a review.

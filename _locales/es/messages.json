@@ -1,4 +1,4 @@
 {
   "appName": { "message": "ThreadPort — AI Chat Exporter & Transfer: ChatGPT, Claude, Gemini & more" },
-  "appDesc": { "message": "Mueve la conversación COMPLETA entre ChatGPT, Claude, Gemini, Perplexity y Mistral en un clic. Exporta a Markdown. Sin resúmenes." }
+  "appDesc": { "message": "Mueve chats COMPLETOS entre ChatGPT, Claude, Gemini, Perplexity y Mistral, o a otra cuenta. Exporta a Markdown. Sin resumir." }
 }

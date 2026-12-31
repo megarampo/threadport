@@ -53,8 +53,30 @@ function tpDetectPlatform(hostname) {
   return null;
 }
 
+// The conversation id in a chat URL, or null on a new / unknown page. Used to
+// recognize a chat that was already saved, never to fetch by itself.
+const TP_CONV_PATHS = {
+  chatgpt: /\/c\/([0-9a-f-]{36})/i,
+  claude: /\/chat\/([0-9a-f-]{36})/i,
+  gemini: /\/app\/([0-9a-f]{8,})/i,
+  mistral: /\/chat\/([0-9a-f-]{36})/i,
+  perplexity: /\/search\/([^/?#]{8,120})/i
+};
+
+function tpConvId(platformId, url) {
+  const re = TP_CONV_PATHS[platformId];
+  if (!re) return null;
+  try {
+    const m = new URL(url).pathname.match(re);
+    return m ? m[1] : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 // Expose for content scripts (classic scripts share the page's isolated world).
 if (typeof globalThis !== "undefined") {
   globalThis.TP_PLATFORMS = TP_PLATFORMS;
   globalThis.tpDetectPlatform = tpDetectPlatform;
+  globalThis.tpConvId = tpConvId;
 }

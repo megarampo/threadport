@@ -584,20 +584,37 @@
   // fetches /backend-api/conversation/<id>; we read the same endpoint, from
   // the user's own tab, with the session token the page already holds. The
   // request goes only to chatgpt.com (no third party) and nothing is stored.
-  async function fetchChatGPTConversation() {
-    const m = location.pathname.match(/\/c\/([0-9a-f-]{36})/i);
-    if (!m) return null;
-    const sess = await fetch("/api/auth/session", { credentials: "include" }).then((r) =>
-      r.ok ? r.json() : null
-    );
+  const chatgptSession = () =>
+    fetch("/api/auth/session", { credentials: "include" }).then((r) => (r.ok ? r.json() : null));
+
+  // The workspace the page is showing (personal, team…). The site keeps it in
+  // a cookie and sends it as a header; without it the backend answers for the
+  // default workspace.
+  const chatgptWorkspace = () =>
+    (document.cookie.match(/(?:^|;\s*)_account=([0-9a-f-]{36})(?:;|$)/i) || [])[1] || null;
+
+  // GET one backend path as the signed-in user. Tries the active workspace
+  // first and, if that is refused, the plain request ThreadPort always made.
+  async function chatgptGet(path) {
+    const sess = await chatgptSession();
     const token = sess && sess.accessToken;
     if (!token) return null;
-    const res = await fetch("/backend-api/conversation/" + m[1], {
-      credentials: "include",
-      headers: { Authorization: "Bearer " + token }
-    });
-    if (!res.ok) return null;
-    const conv = await res.json();
+    const get = (extra) =>
+      fetch("/backend-api/" + path, {
+        credentials: "include",
+        headers: Object.assign({ Authorization: "Bearer " + token }, extra)
+      });
+    const ws = chatgptWorkspace();
+    let res = ws ? await get({ "ChatGPT-Account-Id": ws }).catch(() => null) : null;
+    if (!res || !res.ok) res = await get({});
+    return res.ok ? res.json() : null;
+  }
+
+  // `convId` reads a chat picked from the list; without it, the one on screen.
+  async function fetchChatGPTConversation(convId) {
+    const m = convId ? [null, convId] : location.pathname.match(/\/c\/([0-9a-f-]{36})/i);
+    if (!m) return null;
+    const conv = await chatgptGet("conversation/" + m[1]);
     const mapping = conv && conv.mapping;
     if (!mapping || !conv.current_node) return null;
 
@@ -669,8 +686,31 @@
   // already sends. The request goes only to claude.ai and nothing is stored.
   const CLAUDE_UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 
-  async function fetchClaudeConversation() {
-    const m = location.pathname.match(new RegExp("/chat/(" + CLAUDE_UUID + ")", "i"));
+  const claudeOrg = () =>
+    (document.cookie.match(new RegExp("(?:^|;\\s*)lastActiveOrg=(" + CLAUDE_UUID + ")", "i")) ||
+      [])[1] || null;
+
+  // A Claude Doc written inside the chat arrives as a tool call that carries
+  // the whole text in Markdown. It is part of the answer, so it travels; the
+  // editor's own placeholders (date, mentions…) do not.
+  function claudeDocText(block) {
+    const create = block && block.input && block.input.container && block.input.container.create;
+    const md = create && create.doc && create.doc.markdown;
+    if (typeof md !== "string" || !md.trim()) return "";
+    const body = md
+      .replace(/<\?claude\b[^>]*\?>/g, "")
+      .replace(/^[ \t]*[·•|,-]?[ \t]*$/gm, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    if (!body) return "";
+    const name = typeof create.name === "string" ? create.name.replace(/\s+/g, " ").trim() : "";
+    return "[Document" + (name ? ": " + name : "") + "]\n\n" + body;
+  }
+
+  async function fetchClaudeConversation(convId) {
+    const m = convId
+      ? [null, convId]
+      : location.pathname.match(new RegExp("/chat/(" + CLAUDE_UUID + ")", "i"));
     if (!m) return null;
     const load = async (org) => {
       const res = await fetch(
@@ -688,10 +728,10 @@
     // or wrong, try every organization the account has.
     let conv = null;
     const tried = new Set();
-    const ck = document.cookie.match(new RegExp("(?:^|;\\s*)lastActiveOrg=(" + CLAUDE_UUID + ")", "i"));
-    if (ck) {
-      tried.add(ck[1]);
-      conv = await load(ck[1]).catch(() => null);
+    const active = claudeOrg();
+    if (active) {
+      tried.add(active);
+      conv = await load(active).catch(() => null);
     }
     if (!conv) {
       const orgs = await fetch("/api/organizations", { credentials: "include" })
@@ -729,12 +769,17 @@
     chain.forEach((msg) => {
       const role = msg.sender === "human" ? "user" : msg.sender === "assistant" ? "assistant" : null;
       if (!role) return;
-      // Only the written answer travels: reasoning ("thinking") and tool
-      // calls / results are dropped, as the DOM extraction always did.
+      // Only the written answer travels, plus the text of any Claude Doc it
+      // created: reasoning ("thinking") and every other tool call or result
+      // are dropped, as the DOM extraction always did.
       const blocks = Array.isArray(msg.content) ? msg.content : [];
       let text = blocks
-        .filter((b) => b && b.type === "text" && typeof b.text === "string" && b.text.trim())
-        .map((b) => b.text.trim())
+        .map((b) => {
+          if (!b) return "";
+          if (b.type === "text" && typeof b.text === "string") return b.text.trim();
+          return b.type === "tool_use" && role === "assistant" ? claudeDocText(b) : "";
+        })
+        .filter(Boolean)
         .join("\n\n");
       if (!text && typeof msg.text === "string") text = msg.text.trim();
       const notes = [];
@@ -767,6 +812,83 @@
     });
     return messages.length ? messages : null;
   }
+
+  // ---------- Saved chats: list, read by id, account tag ----------
+  // Only ChatGPT and Claude have a list we can read; elsewhere the user saves
+  // the chat that is open.
+  const LIST_PAGE = 50;
+
+  const toItem = (id, title, when) => ({
+    id,
+    title: String(title || "").replace(/\s+/g, " ").trim().slice(0, 200),
+    // ChatGPT has sent both ISO dates and seconds over time.
+    updated: (typeof when === "number" ? when * 1000 : Date.parse(when)) || 0
+  });
+
+  globalThis.tpListChats = async function (platformId, offset) {
+    const from = Math.max(0, offset | 0);
+    if (platformId === "chatgpt") {
+      const r = await chatgptGet(
+        "conversations?offset=" + from + "&limit=" + LIST_PAGE + "&order=updated"
+      );
+      if (!r || !Array.isArray(r.items)) return null;
+      const items = r.items
+        .filter((x) => x && x.id && !x.is_temporary_chat)
+        .map((x) => toItem(x.id, x.title, x.update_time || x.create_time));
+      const seen = from + r.items.length;
+      const more = r.items.length > 0 && (r.total ? seen < r.total : r.items.length === LIST_PAGE);
+      return { items, next: more ? seen : null };
+    }
+    if (platformId === "claude") {
+      const org = claudeOrg();
+      if (!org) return null;
+      const page = async (limit, at) => {
+        const res = await fetch(
+          "/api/organizations/" + org + "/chat_conversations?limit=" + limit + "&offset=" + at,
+          { credentials: "include" }
+        );
+        const rows = res.ok ? await res.json() : null;
+        return Array.isArray(rows) ? rows : null;
+      };
+      const all = await page(LIST_PAGE, from);
+      if (!all) return null;
+      const items = all
+        .filter((x) => x && x.uuid && !x.is_temporary)
+        .map((x) => toItem(x.uuid, x.name, x.updated_at || x.created_at));
+      // The answer doesn't say whether there are more. A short page can be the
+      // end or the server's own cap, so ask whether anything comes after it.
+      const seen = from + all.length;
+      const after = all.length && all.length < LIST_PAGE ? await page(1, seen).catch(() => null) : null;
+      const more = all.length === LIST_PAGE || !!(after && after.length);
+      return { items, next: more ? seen : null };
+    }
+    return null;
+  };
+
+  globalThis.tpReadChat = async function (platformId, convId) {
+    if (!/^[0-9a-f-]{36}$/i.test(convId || "")) return null;
+    if (platformId === "chatgpt") return fetchChatGPTConversation(convId);
+    if (platformId === "claude") return fetchClaudeConversation(convId);
+    return null;
+  };
+
+  // A short one-way tag of the signed-in account. It lets ThreadPort warn
+  // "you are still in the account this chat came from"; the account itself
+  // (name, email, id) is never stored.
+  globalThis.tpAccountTag = async function (platformId) {
+    let raw = null;
+    if (platformId === "chatgpt") {
+      const s = await chatgptSession();
+      const user = s && s.user && s.user.id;
+      if (user) raw = user + ":" + (chatgptWorkspace() || (s.account && s.account.id) || "");
+    } else if (platformId === "claude") {
+      raw = claudeOrg();
+    }
+    if (!raw) return null;
+    const bytes = new TextEncoder().encode("threadport:" + platformId + ":" + raw);
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(hash).slice(0, 8), (x) => x.toString(16).padStart(2, "0")).join("");
+  };
 
   globalThis.tpExtractAsync = async function (platformId) {
     if (platformId === "claude") {

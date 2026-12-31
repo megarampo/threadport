@@ -12,6 +12,14 @@ Extensión de Chrome (Manifest V3). Sin servidores: todo corre en el navegador d
 4. El service worker guarda el payload en `chrome.storage.local` y abre el chat nuevo del destino.
 5. El content script del destino detecta el payload pendiente, espera el composer e inyecta el texto. El envío automático es opcional (apagado por defecto: el usuario revisa antes de enviar).
 
+## Pasar chats a otra cuenta (v0.4)
+
+- El popup guarda el chat abierto; `src/shelf/` es la página para elegir varios, abrirlos en la otra cuenta, borrarlos o llevarlos en un archivo.
+- La lista solo existe en ChatGPT y Claude (`tpListChats` / `tpReadChat` en `extractors.js`). En Gemini, Mistral y Perplexity se guarda el chat que está abierto.
+- Los chats quedan en `chrome.storage.local` (`src/common/shelf.js`): un índice `tp_shelf` y una entrada `tp_chat_<id>` por chat. Sin permisos nuevos.
+- Guardar es gratis; abrir uno descuenta una transferencia, y solo cuando el texto llegó (lo cuenta el background al recibir `TP_TRANSFER_RESULT`).
+- `src/common/quota.js` tiene el límite gratis y el estado Pro para popup, página y background.
+
 ## Probar en desarrollo
 
 1. Abrir Chrome → `chrome://extensions`

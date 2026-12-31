@@ -5,6 +5,8 @@
 
 importScripts("common/platforms.js");
 importScripts("lib/ExtPay.js");
+importScripts("common/quota.js");
+importScripts("common/shelf.js");
 
 // ExtensionPay handles Pro payments (Stripe under the hood). The background
 // listener must run on every worker start for payment status to sync.
@@ -68,6 +70,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
           target: target.id,
           text: msg.text,
           autoSend: !!msg.autoSend,
+          shelfId: msg.shelfId || null,
           created: Date.now()
         }
       })
@@ -79,6 +82,17 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       .then(() => sendResponse({ ok: true }))
       .catch((e) => sendResponse({ ok: false, error: String(e) }));
     return true; // async response
+  }
+  // A saved chat reached its new home. Only now does it count: if the paste
+  // failed (signed out, page changed) it stays unopened and costs nothing.
+  // Regular transfers are counted by the popup when they start, as before.
+  if (msg && msg.type === "TP_TRANSFER_RESULT" && msg.shelfId) {
+    const r = msg.result;
+    if (r && r.ok && r.landed) {
+      tpShelfMarkOpened(msg.shelfId)
+        .then((known) => (known ? bumpQuota().then(bumpTransfers) : null))
+        .catch((e) => console.warn("[ThreadPort] saved chat bookkeeping failed:", e));
+    }
   }
   return false;
 });

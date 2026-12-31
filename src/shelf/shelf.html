@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ThreadPort</title>
+  <link rel="icon" href="../../icons/icon32.png" />
+  <link rel="stylesheet" href="../popup/popup.css" />
+  <link rel="stylesheet" href="shelf.css" />
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon32.png" alt="" width="24" height="24" />
+    <h1>ThreadPort</h1>
+    <span class="lang" data-i18n-title="langTitle">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button>
+    </span>
+  </header>
+
+  <main>
+    <h2 data-i18n="sTitle"></h2>
+    <p data-i18n="sIntro"></p>
+
+    <section>
+      <h3 data-i18n="sStep1"></h3>
+      <p id="pick-help" class="dim hidden" data-i18n="sNoList"></p>
+      <p id="pick-state" class="dim hidden" role="status"></p>
+      <button id="pick-retry" type="button" class="btn hidden" data-i18n="sRetry"></button>
+      <div id="pick" class="hidden">
+        <p id="pick-from" class="dim"></p>
+        <label class="row all"><input type="checkbox" id="pick-all" /> <span data-i18n="sAll"></span></label>
+        <ul id="pick-list" class="list"></ul>
+        <div class="actions">
+          <button id="pick-save" type="button" class="btn main" disabled></button>
+          <button id="pick-more" type="button" class="btn hidden" data-i18n="sMore"></button>
+        </div>
+        <p id="pick-missing" class="dim"></p>
+      </div>
+      <p id="pick-result" class="dim hidden" role="status"></p>
+    </section>
+
+    <section>
+      <h3 data-i18n="sStep2"></h3>
+      <p data-i18n="sSame"></p>
+      <p data-i18n="sOther"></p>
+      <div class="actions">
+        <button id="file-save" type="button" class="btn" data-i18n="sDownload"></button>
+        <button id="file-load" type="button" class="btn" data-i18n="sLoad"></button>
+        <input id="file-input" type="file" accept=".json,application/json" hidden />
+      </div>
+      <p class="dim" data-i18n="sFileWarn"></p>
+      <p id="file-result" class="dim hidden" role="status"></p>
+    </section>
+
+    <section>
+      <h3 data-i18n="sStep3"></h3>
+      <p id="quota-line" class="dim"></p>
+      <button id="go-pro" type="button" class="link-btn hidden" data-i18n="sPro"></button>
+      <div id="limit" class="notice hidden" role="status">
+        <p><b id="limit-text"></b> <span data-i18n="sLimitKept"></span></p>
+        <p data-i18n="sLimitPro"></p>
+        <div class="actions"><button id="limit-pro" type="button" class="btn main" data-i18n="upgrade"></button></div>
+      </div>
+      <label class="row auto"><input type="checkbox" id="auto" checked /> <span data-i18n="sAuto"></span></label>
+      <p id="open-state" class="notice hidden" role="status"></p>
+      <p id="saved-empty" class="dim hidden" data-i18n="sEmpty"></p>
+      <ul id="saved-list" class="list"></ul>
+      <p class="dim" data-i18n="sNote"></p>
+      <button id="delete-all" type="button" class="link-btn danger hidden" data-i18n="sDeleteAll"></button>
+      <div id="delete-sure" class="notice hidden">
+        <p id="delete-text"></p>
+        <div class="actions">
+          <button id="delete-yes" type="button" class="btn danger" data-i18n="sYes"></button>
+          <button id="delete-no" type="button" class="btn" data-i18n="sNo"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+<script src="../lib/ExtPay.js"></script>
+<script src="../common/platforms.js"></script>
+<script src="../common/transcript.js"></script>
+<script src="../common/quota.js"></script>
+<script src="../common/shelf.js"></script>
+<script src="../popup/i18n.js"></script>
+<script src="shelf.js"></script>
+</html>
