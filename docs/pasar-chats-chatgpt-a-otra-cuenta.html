@@ -36,9 +36,14 @@
   .disclosure { font-size: 14px; color: var(--muted); }
   footer { margin-top: 56px; font-size: 14px; color: var(--muted); text-align: center; }
   footer a { color: var(--accent); }
+  .video { display: block; position: relative; margin: 24px 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; line-height: 0; }
+  .video img { width: 100%; height: auto; }
+  .video span { position: absolute; left: 12px; bottom: 12px; padding: 9px 15px; border-radius: 999px; background: rgba(22, 22, 40, .9); color: #fff; font-size: 15px; font-weight: 650; line-height: 1.2; }
   @media (prefers-color-scheme: dark) {
     :root { --text: #e5e7eb; --muted: #9ca3af; --border: #2e2e3a; --bg-soft: #1e1e29; }
     body { background: #16161f; }
+    a:not(.cta):not(.video) { color: #a5a1ff; }
+    .cta.alt { color: #a5a1ff; border-color: #a5a1ff; }
   }
 </style>
 </head>
@@ -46,18 +51,18 @@
 <nav class="crumb"><a href="./">⇄ ThreadPort</a> <span style="color:var(--muted)">/ Guías</span> · <a href="transfer-chatgpt-to-another-account.html" hreflang="en">English</a></nav>
 
 <h1>Cómo pasar tus chats de ChatGPT a otra cuenta</h1>
-<p class="updated">Actualizado el 30 de diciembre de 2026 · 5 min de lectura</p>
+<p class="updated">Actualizado el 1 de enero de 2027 · 5 min de lectura</p>
 
 <p><strong>Respuesta corta:</strong> no se pueden mover chats al historial de otra cuenta. OpenAI lo dice claro: subir la exportación <a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts">no añade las conversaciones antiguas a tu historial</a>. Lo que sí puedes hacer es llevarte una <em>copia</em> de cada chat. Para uno o dos, usa un enlace compartido: es gratis y oficial. Para tener un archivo de todo, usa la exportación. Para llevarte varios y seguir trabajando en ellos, una extensión es más rápida.</p>
 
-<div class="note"><strong>¿Solo quieres cambiar de correo?</strong> Entonces no muevas nada. Desde la web, las cuentas personales pueden <a href="https://help.openai.com/en/articles/4936827-how-to-change-your-email-address">cambiar su dirección de correo</a> en Configuración, dentro de Cuenta, y los chats se quedan donde están. La dirección nueva no puede pertenecer ya a otra cuenta de OpenAI.</div>
+<div class="note"><strong>¿Solo quieres cambiar de correo?</strong> Entonces no muevas nada. Desde la web, las cuentas personales pueden <a href="https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address">cambiar su dirección de correo</a> en Configuración, dentro de Cuenta, y los chats se quedan donde están. La dirección nueva no puede pertenecer ya a otra cuenta de OpenAI.</div>
 
 <h2>Forma 1: un enlace compartido (gratis, oficial, de uno en uno)</h2>
 
 <ol>
   <li>En la cuenta vieja, abre el chat, pulsa <strong>Compartir</strong> y copia el enlace.</li>
   <li>Entra con la cuenta nueva, abre el enlace y envía un mensaje.</li>
-  <li>ChatGPT <a href="https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq">crea una conversación aparte y privada</a> en la cuenta nueva. Esa copia ya es tuya.</li>
+  <li>ChatGPT <a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt">crea una conversación aparte y privada</a> en la cuenta nueva. Esa copia ya es tuya.</li>
   <li>Vuelve a la cuenta vieja y borra el enlace: Configuración, Controles de datos, Enlaces compartidos. La copia que hiciste se queda.</li>
 </ol>
 
@@ -66,6 +71,7 @@
   <li><strong>Mientras el enlace exista, cualquiera que lo tenga puede abrir el chat.</strong> Piénsalo dos veces si es algo privado.</li>
   <li><strong>Es una foto del momento.</strong> Lo que escribas después no aparece si no actualizas el enlace.</li>
   <li><strong>Un enlace por chat.</strong> Para treinta chats, son treinta vueltas.</li>
+  <li><strong>Si borras la cuenta vieja, se borran sus enlaces.</strong> Antes, abre y continúa cada chat en la cuenta nueva. Esas copias se quedan.</li>
   <li><strong>Los enlaces creados en un espacio Business, Enterprise o Edu</strong> solo los abren miembros de ese mismo espacio.</li>
 </ul>
 
@@ -83,6 +89,8 @@
 
 <p class="disclosure">Aviso: esta herramienta es nuestra. La hacemos en Valencia, y en la versión 0.4 le añadimos el cambio de cuenta porque mucha gente busca justo esto.</p>
 
+<a class="video" href="https://youtu.be/xja9ULuOlic"><img src="video-chatgpt.jpg" width="1120" height="630" alt="Dibujo del video: los chats de ChatGPT viajan como contenedores en un barquito, del muelle de la cuenta vieja al de la nueva" loading="lazy"><span>&#9654;&#xFE0E; Míralo en un minuto, con subtítulos en español</span></a>
+
 <p><a href="./">ThreadPort</a> es una extensión para Chrome y Edge que copia el texto de los chats que elijas y vuelve a abrir cada uno como una conversación nueva en la otra cuenta:</p>
 
 <ol>
@@ -91,6 +99,8 @@
   <li>Cierra la sesión, entra con la otra cuenta y ábrelos desde esa misma página. Cada uno se convierte en un chat nuevo con todo el texto, y ChatGPT espera tu siguiente mensaje.</li>
 </ol>
 
+<div class="note"><strong>¿Usas Edge?</strong> Microsoft todavía está revisando la versión con el cambio de cuenta. Hasta que salga, <a href="https://chromewebstore.google.com/detail/threadport-%E2%80%94-move-chats-b/kclkpikpgnldnpnmojkcnoclcihmhhmd">instala ThreadPort desde la Chrome Web Store</a>: <a href="https://support.microsoft.com/en-us/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026">Edge también puede usarla</a>.</div>
+
 <p>¿La otra cuenta está en otro navegador u ordenador? Descarga los chats guardados en un archivo y cárgalo en ThreadPort allí.</p>
 
 <p>¿No encuentras un chat en la lista? Ábrelo en ChatGPT, haz clic en ThreadPort y pulsa <strong>Guardar este chat</strong>.</p>
@@ -98,7 +108,7 @@
 <ul>
   <li><strong>Lo que no viaja:</strong> imágenes, archivos adjuntos, memoria e instrucciones personalizadas. Mueve texto.</li>
   <li><strong>Los chats muy largos</strong> se recortan: se conservan el primer mensaje y la parte más reciente.</li>
-  <li><strong>Precio:</strong> guardar es gratis. Abrir un chat usa una transferencia, y tienes 5 gratis al mes. Ilimitadas cuesta 19 €, pago único.</li>
+  <li><strong>Precio:</strong> guardar es gratis. Abrir un chat usa una transferencia, y tienes 5 gratis al mes. Ilimitadas cuesta 19&nbsp;€, pago único.</li>
 </ul>
 
 <h2>¿Cuál te conviene?</h2>
@@ -111,7 +121,7 @@
   <tr><td>Varios a la vez</td><td>No</td><td>Sí, todos</td><td>Eliges muchos y los abres de uno en uno</td></tr>
   <tr><td>Imágenes y archivos</td><td>Puede incluirlos</td><td>No</td><td>No</td></tr>
   <tr><td>Crea un enlace público</td><td>Sí, hasta que lo borres</td><td>No</td><td>No</td></tr>
-  <tr><td>Coste</td><td>Gratis</td><td>Gratis</td><td>5 gratis al mes, luego 19 € una vez</td></tr>
+  <tr><td>Coste</td><td>Gratis</td><td>Gratis</td><td>5 gratis al mes, luego 19&nbsp;€ una vez</td></tr>
 </table>
 </div>
 
@@ -134,7 +144,6 @@
 <div class="cta-box">
   <p><strong>¿Te llevas más de un par de chats?</strong> Elígelos de una lista, entra con la otra cuenta y ábrelos allí.</p>
   <a class="cta" href="https://chromewebstore.google.com/detail/threadport-%E2%80%94-move-chats-b/kclkpikpgnldnpnmojkcnoclcihmhhmd">Añadir a Chrome (gratis)</a>
-  <a class="cta alt" href="https://microsoftedge.microsoft.com/addons/detail/threadport-%E2%80%94-move-chats-b/hfegopjfooabblaccgifjfomanedeapc">Añadir a Edge</a>
 </div>
 
 <footer>

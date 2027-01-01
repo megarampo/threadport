@@ -36,9 +36,14 @@
   .disclosure { font-size: 14px; color: var(--muted); }
   footer { margin-top: 56px; font-size: 14px; color: var(--muted); text-align: center; }
   footer a { color: var(--accent); }
+  .video { display: block; position: relative; margin: 24px 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; line-height: 0; }
+  .video img { width: 100%; height: auto; }
+  .video span { position: absolute; left: 12px; bottom: 12px; padding: 9px 15px; border-radius: 999px; background: rgba(22, 22, 40, .9); color: #fff; font-size: 15px; font-weight: 650; line-height: 1.2; }
   @media (prefers-color-scheme: dark) {
     :root { --text: #e5e7eb; --muted: #9ca3af; --border: #2e2e3a; --bg-soft: #1e1e29; }
     body { background: #16161f; }
+    a:not(.cta):not(.video) { color: #a5a1ff; }
+    .cta.alt { color: #a5a1ff; border-color: #a5a1ff; }
   }
 </style>
 </head>
@@ -46,18 +51,18 @@
 <nav class="crumb"><a href="./">⇄ ThreadPort</a> <span style="color:var(--muted)">/ Guides</span> · <a href="pasar-chats-chatgpt-a-otra-cuenta.html" hreflang="es">Español</a></nav>
 
 <h1>How to Transfer ChatGPT Chats to Another Account</h1>
-<p class="updated">Updated December 30, 2026 · 5 min read</p>
+<p class="updated">Updated January 1, 2027 · 5 min read</p>
 
 <p><strong>Short answer:</strong> you can't move chats into another account's history. OpenAI says it plainly: uploading an export does not <a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts">add old conversations to your chat history</a>. What you can do is take a <em>copy</em> of each chat with you. For one or two chats, use a shared link: it's free and official. For an archive, use the export file. For a batch you want to keep working on, a browser extension is faster.</p>
 
-<div class="note"><strong>Only want a different email?</strong> Then don't move anything. On the web, personal accounts can <a href="https://help.openai.com/en/articles/4936827-how-to-change-your-email-address">change their email address</a> in Settings, under Account, and the chats stay where they are. The new address can't already belong to another OpenAI account.</div>
+<div class="note"><strong>Only want a different email?</strong> Then don't move anything. On the web, personal accounts can <a href="https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address">change their email address</a> in Settings, under Account, and the chats stay where they are. The new address can't already belong to another OpenAI account.</div>
 
 <h2>Method 1: A shared link (free, official, one chat at a time)</h2>
 
 <ol>
   <li>In the old account, open the chat, press <strong>Share</strong> and copy the link.</li>
   <li>Sign in to the new account, open the link and send a message.</li>
-  <li>ChatGPT <a href="https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq">creates a separate, private conversation</a> in the new account. That copy is yours.</li>
+  <li>ChatGPT <a href="https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt">creates a separate, private conversation</a> in the new account. That copy is yours.</li>
   <li>Go back to the old account and delete the link: Settings, Data controls, Shared links. The copy you made stays.</li>
 </ol>
 
@@ -66,6 +71,7 @@
   <li><strong>While the link exists, anyone who has it can open the chat.</strong> Think twice with private conversations.</li>
   <li><strong>It's a snapshot.</strong> Messages you add later aren't in it unless you update the link.</li>
   <li><strong>One link per chat.</strong> For thirty chats, that's thirty rounds.</li>
+  <li><strong>Deleting the old account deletes its links.</strong> Open and continue each chat in the new account first. Those copies stay.</li>
   <li><strong>Links made in a Business, Enterprise or Edu workspace</strong> only open for members of that same workspace.</li>
 </ul>
 
@@ -83,6 +89,8 @@
 
 <p class="disclosure">Full disclosure: this is our tool. We built it in Valencia, Spain, and added account moves in version 0.4 because so many people search for this.</p>
 
+<a class="video" href="https://youtu.be/xja9ULuOlic"><img src="video-chatgpt.jpg" width="1120" height="630" alt="Cartoon from the video: ChatGPT chats travel as containers on a small boat from the old account's dock to the new one's" loading="lazy"><span>&#9654;&#xFE0E; Watch it in one minute</span></a>
+
 <p><a href="./">ThreadPort</a> is a Chrome and Edge extension that copies the text of the chats you pick and reopens each one as a new conversation in the other account:</p>
 
 <ol>
@@ -90,6 +98,8 @@
   <li>Tick the ones you want and save them. They stay in your browser, not on a server.</li>
   <li>Sign out, sign in with the other account, and open them from the same page. Each one becomes a new chat with the whole text, and ChatGPT waits for your next message.</li>
 </ol>
+
+<div class="note"><strong>On Edge?</strong> The update with account moves is still in review at Microsoft. Until it's out, <a href="https://chromewebstore.google.com/detail/threadport-%E2%80%94-move-chats-b/kclkpikpgnldnpnmojkcnoclcihmhhmd">install ThreadPort from the Chrome Web Store</a>: <a href="https://support.microsoft.com/en-us/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026">Edge can use it too</a>.</div>
 
 <p>Is the other account in a different browser or computer? Download the saved chats as a file and load it in ThreadPort there.</p>
 
@@ -134,7 +144,6 @@
 <div class="cta-box">
   <p><strong>Moving more than a couple of chats?</strong> Pick them from a list, sign in to the other account and open them there.</p>
   <a class="cta" href="https://chromewebstore.google.com/detail/threadport-%E2%80%94-move-chats-b/kclkpikpgnldnpnmojkcnoclcihmhhmd">Add to Chrome — Free</a>
-  <a class="cta alt" href="https://microsoftedge.microsoft.com/addons/detail/threadport-%E2%80%94-move-chats-b/hfegopjfooabblaccgifjfomanedeapc">Add to Edge</a>
 </div>
 
 <footer>
